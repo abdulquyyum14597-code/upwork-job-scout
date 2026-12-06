@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(playwright-cli -s=upwork goto:*)",
+      "Bash(playwright-cli -s=upwork reload:*)",
+      "Bash(playwright-cli -s=upwork tab-list:*)",
+      "Bash(playwright-cli -s=upwork run-code --filename=scripts/extract-:*)",
+      "Bash(node scripts/cleanup.js:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/guard.js\"" }]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/cleanup.js\" --close" }]
+      }
+    ]
+  }
+}
