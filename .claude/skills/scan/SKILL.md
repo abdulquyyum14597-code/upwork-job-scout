@@ -13,8 +13,8 @@ Read-only. Follow CLAUDE.md hard rules. Be quick.
 4. **Source URL:**
    - No args: `playwright-cli -s=upwork tab-list` and use the current search URL (he set the filters in the window).
    - With args: turn the plain-English filters into params (see learnings.md, Upwork), merge them into the current or default search URL, and keep `sort=recency`. Put age limits ("last 2h") aside for step 6.
-5. **List:** add `per_page=50` if it's missing, `goto` the URL, then `run-code --filename=scripts/extract-list.js --raw`. The tiles already carry the posted time, proposals tier, type and budget, level, client verified/spent/rating/country, skills and a 600-char description. If `challenge` is true, stop and report. Fetch `&page=2` only if he asked for a wide scan.
-6. **Filter:** drop ids already seen (`node scripts/store.js seen-has <id,...>` prints the unseen ones) and jobs older than any age limit he gave.
+5. **List:** add `per_page=50` if it's missing, `goto` the URL, then `run-code --filename=scripts/extract-list.js --raw | node scripts/brief.js`, which drops already-seen jobs and prints one line per job. The tiles already carry the posted time, proposals tier, type and budget, level, client verified/spent/rating/country, skills and a 600-char description. If `challenge` is true, stop and report. Fetch `&page=2` only if he asked for a wide scan.
+6. **Filter:** brief.js already dropped seen ids. Drop jobs older than any age limit he gave.
 7. **Score 1–10, loosely,** from the tile data against preferences.md (likes, dislikes, rules) and the recent ratings. Drop only ≤3 and list those on one line as `skipped: title (reason), …`.
 8. **Deep-read the top ones:** for jobs scoring ≥6 (cap 10): `goto` the job url, wait 2–4 s (random), then `run-code --filename=scripts/extract-job.js --raw`. This gives the full description, connects cost, interviews, invites and hires, and the client's hire rate and member-since date. Adjust the score: for example, already interviewing or hired lowers it, few connects raises it. If `challenge` is true, stop and report.
 9. **Reply** with the shortlist, best first:

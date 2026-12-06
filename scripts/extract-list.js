@@ -10,7 +10,7 @@ async page => page.evaluate(() => {
       id,
       title: (link?.textContent || '').trim(),
       url: id ? `https://www.upwork.com/jobs/~${id}` : '',
-      posted: t(a, '[data-test="job-pubilshed-date"] span:first-child') || t(a, '[data-test*="job-pubilshed-date"]'),
+      posted: (t(a, '[data-test="job-pubilshed-date"] span:first-child') || t(a, '[data-test*="job-pubilshed-date"]')).split('·')[0].trim(),
       proposals: t(a, '[data-test="proposals-tier"]').replace(/^Proposals:\s*/, ''),
       type: t(a, '[data-test="job-type-label"]'),
       level: t(a, '[data-test="experience-level"]'),

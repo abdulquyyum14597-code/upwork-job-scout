@@ -17,7 +17,8 @@ Keep it short: facts, not stories.
 - His public profile: `https://www.upwork.com/freelancers/~010cfa5cce7fd8ac6a`. Do NOT use `/freelancers/settings/profile`
   (settings page).
 - Proposals: `/nx/proposals/` (offers, invites, active, submitted) and `/nx/proposals/archived` (10 per page, 30 total
-  on 2026-12-06). Each item links to `/nx/proposals/<id>`, which is a view-only page; don't open it.
+  on 2026-12-06). Archived pagination is click-only (`?page=`/`?pageNumber=` are ignored), so only the newest 10 are
+  readable. Each item links to `/nx/proposals/<id>`, which is a view-only page; don't open it.
 - Logged-in session needed for some filters (proposals, payment verified, client history) to apply.
 - Job URL pattern: `https://www.upwork.com/jobs/~<id>` (id starts with `0`).
 
@@ -40,3 +41,5 @@ Keep it short: facts, not stories.
 
 ## Session log
 - 2026-12-06: project created.
+- 2026-12-06: extractors built against the live DOM, plus the first /learn-history: 19 history signals (3 hired, 16 applied) and profile-state saved. About 14 page loads, no challenges.
+- 2026-12-06: first test scan with a broad `q=(a OR b OR …)` query. Upwork's OR matching is very loose (it returned copywriting, mystery shopping and so on), so prefer his browser filters or 1–2 focused keywords. 1 list page plus 5 job pages, no challenges. Fixed `posted` picking up "·Proposals" text. Job pages are worth it: one job's proposals went from 5–10 to 15–20 between the list load and the job page.
