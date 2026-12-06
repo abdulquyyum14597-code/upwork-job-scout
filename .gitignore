@@ -1,0 +1,13 @@
+# Personal data (never commit to the public repo)
+profile.md
+preferences.md
+data/
+
+# playwright-cli output and browser profile
+.playwright-cli/
+.playwright/
+*.yml
+*.png
+
+# Local Claude settings
+.claude/settings.local.json
