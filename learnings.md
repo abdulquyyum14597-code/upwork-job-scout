@@ -8,8 +8,16 @@ Keep it short: facts, not stories.
 - Search URL: `https://www.upwork.com/nx/search/jobs/?...`, multi-values comma-separated.
 - Confirmed params (multiple scrapers): `q`, `sort=recency`, `t=0,1` (0 hourly, 1 fixed), `contractor_tier=1,2,3`,
   `client_hires=0|1-9|10-`, `amount=300-`, `hourly_rate=30-`, `payment_verified=1`, `page`.
-- Unconfirmed (check in address bar, then move up): `proposals=0-4,5-9,10-14,15-19,20-49`, `duration_v3`,
-  `workload`, `per_page=10|20|50`, `location`, `category2_uid`.
+- Confirmed live 2026-12-06: `per_page=50`, `t=0`, `proposals=0-4,5-9` (tiles showed "Fewer than 5", "5 to 10"),
+  `payment_verified=1`.
+- Unconfirmed (check in address bar, then move up): `proposals=10-14,15-19,20-49`, `duration_v3`, `workload`,
+  `location`, `category2_uid`.
+- Search tiles already include proposals tier, skills, description and client info, so job pages are only needed for
+  connects, interviews, invites, hires and client hire rate.
+- His public profile: `https://www.upwork.com/freelancers/~010cfa5cce7fd8ac6a`. Do NOT use `/freelancers/settings/profile`
+  (settings page).
+- Proposals: `/nx/proposals/` (offers, invites, active, submitted) and `/nx/proposals/archived` (10 per page, 30 total
+  on 2026-12-06). Each item links to `/nx/proposals/<id>`, which is a view-only page; don't open it.
 - Logged-in session needed for some filters (proposals, payment verified, client history) to apply.
 - Job URL pattern: `https://www.upwork.com/jobs/~<id>` (id starts with `0`).
 
@@ -18,7 +26,17 @@ Keep it short: facts, not stories.
 - Fallback if login keeps dropping: `playwright-cli attach --extension=chrome --session=upwork`.
 
 ## Selectors
-- (fill in when extractors are built against the live DOM)
+- Search tile: `article[data-test="JobTile"]`; title link `a[data-test*="job-tile-title-link"]` (href has `~<id>`);
+  `[data-test=job-pubilshed-date]` (typo is Upwork's), `proposals-tier`, `job-type-label`, `experience-level`,
+  `is-fixed-price`, `duration-label`, `payment-verified .is-verified`, `total-spent`, `total-feedback`, `location`,
+  `token` (skills), `JobDescription`.
+- Job page: `[data-test=Description]`, `[data-test=about-client-container]`,
+  `[data-test=proposals-insights-v2-job-activity-section]` (proposals, invites, interviews, hires); connects via the
+  "Send a proposal for: N Connects" text; `h4` holds the title.
+- Proposals list: `[data-qa^="item"]` (data-qa, not data-test); group heading is `h2-h4` in the section's parent.
+- Profile: headings give the title and section names; skills `.air3-token`; stats come from a regex on
+  "Total earnings/jobs/hours".
+- run-code files must be a single function expression (`async page => …`); no require/process.
 
 ## Session log
 - 2026-12-06: project created.
