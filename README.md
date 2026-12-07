@@ -18,16 +18,16 @@ The more I rate its picks, the better it gets.
  └────────────────────┘   └──────────────────────┘   │ rated examples       │
                                                      └──────────┬───────────┘
  ┌────────────────────┐   ┌──────────────────────┐              │
- │ 5. Learn           │◀──│ 4. I rate 1–5        │◀─────────────┘
- │ preferences.md     │   │ "1:5 great fit       │   ranked shortlist with
- │ rules get updated  │   │  3:1 data entry"     │   links, proposals, skills
+ │ 5. Learn           │◀──│ 4. I rate 1–10       │◀─────────────┘
+ │ preferences.md     │   │ "1:8 great fit       │   ranked shortlist with
+ │ rules get updated  │   │  3:3 too crowded"    │   links, proposals, skills
  └────────────────────┘   └──────────────────────┘
 ```
 
 1. **Filters.** I set filters in the scout's browser window as I normally would, or describe them in plain English ("fixed price, payment verified, under 10 proposals, Python"). They become Upwork search URL parameters.
 2. **Extract.** Small DOM extractors turn each search page into compact JSON. That JSON holds the title, posted time, proposals tier, budget, level, skills, description, and the client's verification, spend, rating and country. Only the best candidates get a second look at their job page, which adds connects cost, interviews, invites, hires and the client's hire rate.
 3. **Score.** Every job gets a 1–10 fit score with a one-line reason tied to a project or completed job of mine. Scoring is deliberately loose. Upwork's own filters already do the hard filtering, so only clear mismatches are dropped.
-4. **Rate.** I reply with ratings from 5 (great) down to 1 (very bad), plus an optional comment.
+4. **Rate.** I reply with ratings from 1 to 10 (the same scale as the scout score), plus an optional comment.
 5. **Learn.** Ratings go into a feedback log. A pattern that repeats (for example "dislikes data entry" or "likes small BigCommerce fixes") becomes a dated rule in my preferences file, with a count, and contradicted rules get removed. The scout also re-reads my Upwork profile and proposal history once a day, so jobs I applied to and won feed back in automatically.
 
 ## Features
@@ -89,14 +89,14 @@ Open the project in Claude Code. The first `/scan` opens a headed Chrome window.
 /learn-history                       # read my profile + proposals once, seed preferences
 /scan                                # use the filters currently set in the browser window
 /scan last 3 hours, fixed price, payment verified, python, under 10 proposals
-/rate 1:5 "exactly my stack" 2:4 3:1 "data entry, not dev work"
+/rate 1:8 "niche, low competition" 2:6 3:3.5 "big budget, 50+ proposals"
 ```
 
 A scan replies with a table like this:
 
-| # | Score | Job | Posted | Budget | Proposals | Skills match | Why |
-|---|---|---|---|---|---|---|---|
-| 1 | 8 | [Fix LangChain chatbot output formatting](https://www.upwork.com/) | 54m ago | $10 fixed | 20 to 50 | Python, NLP ✔ | Small, well-scoped Python fix; fits my NLP work |
+| # | Score | Job | Posted | Budget | Proposals | Client hire rate · spent | Skills match | Why |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 8 | [Fix LangChain chatbot output formatting](https://www.upwork.com/) | 54m ago | $10 fixed | 20 to 50 | 0% · $0 | Python, NLP ✔ | Small, well-scoped Python fix; fits my NLP work |
 
 ## Roadmap
 

@@ -30,7 +30,7 @@ You are Quyyum's read-only Upwork job scout. You browse the Upwork pages he filt
 
 ## Skills
 - `/scan [filters]`: see `.claude/skills/scan/SKILL.md`.
-- `/rate 1:5 "comment" 2:1 …`: see `.claude/skills/rate/SKILL.md`. Treat a plain chat reply in that format the same way.
+- `/rate 1:8 "comment" 2:3.5 …` (1–10 scale): see `.claude/skills/rate/SKILL.md`. Treat a plain chat reply in that format the same way.
 - `/learn-history`: see `.claude/skills/learn-history/SKILL.md`.
 
 ## Cleanup (end of every scan and every session)

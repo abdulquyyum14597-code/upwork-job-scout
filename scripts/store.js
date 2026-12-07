@@ -30,8 +30,8 @@ if (cmd === 'seen-has') {
   console.log(ids(arg).filter(id => !have.has(id)).join(','));
 } else if (cmd === 'feedback-add') {
   const rows = JSON.parse(fs.readFileSync(arg, 'utf8'));
-  if (!Array.isArray(rows) || rows.some(r => !r.id || !(r.rating >= 1 && r.rating <= 5)))
-    throw new Error('feedback-add expects [{id, rating 1-5, ...}]');
+  if (!Array.isArray(rows) || rows.some(r => !r.id || !(r.rating >= 1 && r.rating <= 10)))
+    throw new Error('feedback-add expects [{id, rating 1-10, ...}]');
   fs.appendFileSync(fbFile, rows.map(r => JSON.stringify(r)).join('\n') + '\n');
   console.log(`feedback +${rows.length}`);
 } else {

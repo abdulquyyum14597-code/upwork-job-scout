@@ -16,15 +16,15 @@ Read-only. Follow CLAUDE.md hard rules. Be quick.
 5. **List:** add `per_page=50` if it's missing, `goto` the URL, then `run-code --filename=scripts/extract-list.js --raw | node scripts/brief.js`, which drops already-seen jobs and prints one line per job. The tiles already carry the posted time, proposals tier, type and budget, level, client verified/spent/rating/country, skills and a 600-char description. If `challenge` is true, stop and report. Fetch `&page=2` only if he asked for a wide scan.
 6. **Filter:** brief.js already dropped seen ids. Drop jobs older than any age limit he gave.
 7. **Score 1–10, loosely,** from the tile data against preferences.md (likes, dislikes, rules) and the recent ratings. Drop only ≤3 and list those on one line as `skipped: title (reason), …`.
-8. **Deep-read the top ones:** for jobs scoring ≥6 (cap 10): `goto` the job url, wait 2–4 s (random), then `run-code --filename=scripts/extract-job.js --raw`. This gives the full description, connects cost, interviews, invites and hires, and the client's hire rate and member-since date. Adjust the score: for example, already interviewing or hired lowers it, few connects raises it. If `challenge` is true, stop and report.
+8. **Deep-read the shortlist:** for every job you will show (score ≥5, cap 12): `goto` the job url, wait 2–4 s (random), then `run-code --filename=scripts/extract-job.js --raw`. This gives the full description, connects cost, interviews, invites and hires, and the client's hire rate and member-since date. Adjust the score using preferences.md's competition rules: proposals already high or rising, big budget or generous hourly rate, or interviewing/hired lowers it. Fresh (< 1h), or 6–7h old with a good hire rate and < 10 proposals, raises it. If `challenge` is true, stop and report.
 9. **Reply** with the shortlist, best first:
 
-   | # | Score | Job | Posted | Budget | Proposals | Skills match | Why |
-   |---|---|---|---|---|---|---|---|
-   | 1 | 8 | [Title](https://www.upwork.com/jobs/~id) | 35m ago | $50 fixed | 5 to 10 | Python, Pandas ✔ / Airflow ✘ | Matches real-estate ML project; small scoped task |
+   | # | Score | Job | Posted | Budget | Proposals | Client hire rate · spent | Skills match | Why |
+   |---|---|---|---|---|---|---|---|---|
+   | 1 | 8 | [Title](https://www.upwork.com/jobs/~id) | 35m ago | $50 fixed | 5 to 10 | 66% · $55K | Python, Pandas ✔ / Airflow ✘ | Niche, low competition; matches real-estate ML project |
 
    Then:
-   `Rate them: 1:5 "great fit" 2:1 "data entry" …  (5 great · 4 good · 3 okay · 2 bad · 1 very bad, comment optional)`
+   `Rate them 1–10: 1:8 "great fit" 2:3.5 "too much competition" … (comment optional)`
 
 10. **Save:** `node scripts/store.js seen-add <id,...>` for every job shown. Write the shortlist to `data/last-scan.json` with the Write tool (`[{n,id,title,url,skills,budget,type,score}]`) so `/rate` can map numbers to jobs.
 11. **Cleanup:** `node scripts/cleanup.js`. Append one line to learnings.md's session log: date, filters, list and job page counts, anything that broke.

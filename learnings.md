@@ -43,3 +43,4 @@ Keep it short: facts, not stories.
 - 2026-12-06: project created.
 - 2026-12-06: extractors built against the live DOM, plus the first /learn-history: 19 history signals (3 hired, 16 applied) and profile-state saved. About 14 page loads, no challenges.
 - 2026-12-06: first test scan with a broad `q=(a OR b OR …)` query. Upwork's OR matching is very loose (it returned copywriting, mystery shopping and so on), so prefer his browser filters or 1–2 focused keywords. 1 list page plus 5 job pages, no challenges. Fixed `posted` picking up "·Proposals" text. Job pages are worth it: one job's proposals went from 5–10 to 15–20 between the list load and the job page.
+- 2026-12-07: switched ratings to a 1–10 scale (history converted ×2). Shortlisted jobs are always deep-read so the client hire rate can be shown.
