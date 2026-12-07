@@ -19,11 +19,14 @@ Keep it short: facts, not stories.
 - Proposals: `/nx/proposals/` (offers, invites, active, submitted) and `/nx/proposals/archived` (10 per page, 30 total
   on 2026-12-06). Archived pagination is click-only (`?page=`/`?pageNumber=` are ignored), so only the newest 10 are
   readable. Each item links to `/nx/proposals/<id>`, which is a view-only page; don't open it.
+- Category param `category2_uid` (confirmed 2026-12-07): Web, Mobile & Software Dev = 531770282580668418; 531770282580668416 showed as Admin Support. Not yet confirmed: Data Science & Analytics = 531770282580668420, IT & Networking = 531770282580668419. Verify with `scripts/extract-filters.js` (it reads the category label).
+- When logged out, Upwork silently strips `payment_verified` and `proposals` from the URL. If those vanish, check the login first.
 - Logged-in session needed for some filters (proposals, payment verified, client history) to apply.
 - Job URL pattern: `https://www.upwork.com/jobs/~<id>` (id starts with `0`).
 
 ## Browser
 - Mode in use: dedicated persistent profile (`-s=upwork --persistent --headed --browser=chrome`).
+- 2026-12-07: login dropped overnight even with the persistent profile. Ask him to tick "Keep me logged in". If it drops again, switch to the fallback.
 - Fallback if login keeps dropping: `playwright-cli attach --extension=chrome --session=upwork`.
 
 ## Selectors
