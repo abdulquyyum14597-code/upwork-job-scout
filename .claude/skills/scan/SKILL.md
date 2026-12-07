@@ -9,19 +9,19 @@ Read-only. Follow CLAUDE.md hard rules. Be quick.
 
 1. **Load context:** `learnings.md`, `preferences.md` (whole file: what he told me plus the rules), and `node scripts/store.js examples 12` (his best- and worst-rated jobs with comments). Score new jobs by how much they resemble the liked and applied examples versus the disliked ones.
 2. **Browser:** if `playwright-cli list` shows no `upwork` session, open it (see CLAUDE.md, Browser). If it lands on a login page, ask him to log in and stop.
-3. **Daily profile check:** if `data/profile-state.json` is missing or its `checked` date isn't today, follow step 2 of the learn-history skill (profile header only). If anything changed, tell him in one line and offer `/learn-history`.
+3. **Daily auto-learn** (first scan of the day, when `data/profile-state.json`'s `checked` date isn't today): run learn-history steps 2–4 automatically. Read his profile header, then `/nx/proposals/`. Every proposal not yet in feedback (`store.js feedback-has`) is saved as `source: "applied"`, rating 8, and every new hire as 10. Tell him in one line what was added. He never has to report applications by hand.
 4. **Source URL:**
    - No args: `playwright-cli -s=upwork tab-list` and use the current search URL (he set the filters in the window).
    - With args: turn the plain-English filters into params (see learnings.md, Upwork), merge them into the current or default search URL, and keep `sort=recency`. Put age limits ("last 2h") aside for step 6.
 5. **List:** add `per_page=50` if it's missing, `goto` the URL, then `run-code --filename=scripts/extract-list.js --raw | node scripts/brief.js`, which drops already-seen jobs and prints one line per job. The tiles already carry the posted time, proposals tier, type and budget, level, client verified/spent/rating/country, skills and a 600-char description. If `challenge` is true, stop and report. Fetch `&page=2` only if he asked for a wide scan.
 6. **Filter:** brief.js already dropped seen ids. Drop jobs older than any age limit he gave.
 7. **Score 1–10, loosely,** from the tile data against preferences.md (likes, dislikes, rules) and the recent ratings. Drop only ≤3 and list those on one line as `skipped: title (reason), …`.
-8. **Deep-read the shortlist:** for every job you will show (score ≥5, cap 12): `goto` the job url, wait 2–4 s (random), then `run-code --filename=scripts/extract-job.js --raw`. This gives the full description, connects cost, interviews, invites and hires, and the client's hire rate and member-since date. Adjust the score using preferences.md's competition rules: proposals already high or rising, big budget or generous hourly rate, or interviewing/hired lowers it. Fresh (< 1h), or 6–7h old with a good hire rate and < 10 proposals, raises it. If `challenge` is true, stop and report.
+8. **Deep-read the shortlist:** for every job you will show (score ≥5, cap 12): `goto` the job url, wait 2–4 s (random), then `run-code --filename=scripts/extract-job.js --raw`. This gives the full description, connects cost, interviews, invites and hires, and the client's hire rate and member-since date. Adjust the score using preferences.md's competition rules: proposals already high or rising, big budget or generous hourly rate, or interviewing/hired lowers it. Fresh (< 1h), or 6–7h old with a good hire rate and < 10 proposals, raises it. **Interviews:** drop any job with 1 or more interviews unless it is a very specific, very strong fit; if you keep one, flag the count in "Why". **Invites:** fewer is better, so lower the score as invites rise. If `challenge` is true, stop and report.
 9. **Reply** with the shortlist, best first:
 
-   | # | Score | Job | Posted | Budget | Proposals | Client hire rate · spent | Skills match | Why |
+   | # | Score | Job | Posted | Budget | Proposals · interviews · invites | Client hire rate · spent | Skills match | Why |
    |---|---|---|---|---|---|---|---|---|
-   | 1 | 8 | [Title](https://www.upwork.com/jobs/~id) | 35m ago | $50 fixed | 5 to 10 | 66% · $55K | Python, Pandas ✔ / Airflow ✘ | Niche, low competition; matches real-estate ML project |
+   | 1 | 8 | [Title](https://www.upwork.com/jobs/~id) | 35m ago | $50 fixed | 5 to 10 · 0 · 1 | 66% · $55K | Python, Pandas ✔ / Airflow ✘ | Niche, low competition; matches real-estate ML project |
 
    Then:
    `Rate them 1–10: 1:8 "great fit" 2:3.5 "too much competition" … (comment optional)`

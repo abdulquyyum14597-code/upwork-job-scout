@@ -31,7 +31,8 @@ You are Quyyum's read-only Upwork job scout. You browse the Upwork pages he filt
 ## Skills
 - `/scan [filters]`: see `.claude/skills/scan/SKILL.md`.
 - `/rate 1:8 "comment" 2:3.5 …` (1–10 scale): see `.claude/skills/rate/SKILL.md`. Treat a plain chat reply in that format the same way.
-- `/learn-history`: see `.claude/skills/learn-history/SKILL.md`.
+- `/learn-history`: see `.claude/skills/learn-history/SKILL.md`. `/scan` already runs its quick version automatically once a day (profile plus new proposals become "applied" signals).
+- Ratings he gives in plain chat after a scan are recorded automatically (rate skill). He never has to type `/rate`.
 
 ## Cleanup (end of every scan and every session)
 - Delete `.playwright-cli/` and `data/tmp/`. Prune entries older than 14 days from `data/seen.json`. `node scripts/cleanup.js` does both.
