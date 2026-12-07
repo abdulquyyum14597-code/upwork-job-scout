@@ -19,7 +19,8 @@ Keep it short: facts, not stories.
 - Proposals: `/nx/proposals/` (offers, invites, active, submitted) and `/nx/proposals/archived` (10 per page, 30 total
   on 2026-12-06). Archived pagination is click-only (`?page=`/`?pageNumber=` are ignored), so only the newest 10 are
   readable. Each item links to `/nx/proposals/<id>`, which is a view-only page; don't open it.
-- Category param `category2_uid` (confirmed 2026-12-07): Web, Mobile & Software Dev = 531770282580668418; 531770282580668416 showed as Admin Support. Not yet confirmed: Data Science & Analytics = 531770282580668420, IT & Networking = 531770282580668419. Verify with `scripts/extract-filters.js` (it reads the category label).
+- Category param `category2_uid` (confirmed 2026-12-07): Web, Mobile & Software Dev = 531770282580668418; 531770282580668416 showed as Admin Support. Data Science & Analytics = 531770282580668420, IT & Networking = 531770282580668419 (all four confirmed 2026-12-07).
+- His standard search: `?category2_uid=531770282580668420,531770282580668418,531770282580668419,531770282580668416&contractor_tier=1,2&proposals=0-4,5-9&sort=recency&per_page=50` (3,265 jobs on 2026-12-07). Verify with `scripts/extract-filters.js` (it reads the category label).
 - When logged out, Upwork silently strips `payment_verified` and `proposals` from the URL. If those vanish, check the login first.
 - Logged-in session needed for some filters (proposals, payment verified, client history) to apply.
 - Job URL pattern: `https://www.upwork.com/jobs/~<id>` (id starts with `0`).
@@ -47,3 +48,4 @@ Keep it short: facts, not stories.
 - 2026-12-06: extractors built against the live DOM, plus the first /learn-history: 19 history signals (3 hired, 16 applied) and profile-state saved. About 14 page loads, no challenges.
 - 2026-12-06: first test scan with a broad `q=(a OR b OR …)` query. Upwork's OR matching is very loose (it returned copywriting, mystery shopping and so on), so prefer his browser filters or 1–2 focused keywords. 1 list page plus 5 job pages, no challenges. Fixed `posted` picking up "·Proposals" text. Job pages are worth it: one job's proposals went from 5–10 to 15–20 between the list load and the job page.
 - 2026-12-07: switched ratings to a 1–10 scale (history converted ×2). Shortlisted jobs are always deep-read so the client hire rate can be shown.
+- 2026-12-07: logged in again, standard search with filters confirmed. 1 list page plus 10 job pages, no challenges. About half of the 50 tiles were locked to a location or language (native speaker, site visit, "US only"); skip those on sight. Proposal tiers move fast: n8n went 10–15 to 15–20 in minutes, and Twilio had 6 interviews in 25 minutes.
