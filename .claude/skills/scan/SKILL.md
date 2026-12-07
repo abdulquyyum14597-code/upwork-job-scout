@@ -7,7 +7,7 @@ description: Scan Upwork job listings (read-only) using the filters in the open 
 
 Read-only. Follow CLAUDE.md hard rules. Be quick.
 
-1. **Load context (cheap):** `learnings.md`, `preferences.md`, `Get-Content data/feedback.jsonl -Tail 10`.
+1. **Load context:** `learnings.md`, `preferences.md` (whole file: what he told me plus the rules), and `node scripts/store.js examples 12` (his best- and worst-rated jobs with comments). Score new jobs by how much they resemble the liked and applied examples versus the disliked ones.
 2. **Browser:** if `playwright-cli list` shows no `upwork` session, open it (see CLAUDE.md, Browser). If it lands on a login page, ask him to log in and stop.
 3. **Daily profile check:** if `data/profile-state.json` is missing or its `checked` date isn't today, follow step 2 of the learn-history skill (profile header only). If anything changed, tell him in one line and offer `/learn-history`.
 4. **Source URL:**
