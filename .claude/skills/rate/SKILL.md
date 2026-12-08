@@ -5,7 +5,7 @@ description: Record Quyyum's 1-10 ratings and comments on the last scan's jobs a
 
 # /rate 1:8 "comment" 2:3.5 …
 
-Scale: 1–10 (decimals and ranges allowed; "3 to 4" is 3.5), the same scale as the scout score. Comments are optional, and free-text replies count too ("2 is great, 5 is data entry junk" means 2:9, 5:1 "data entry junk"). If the mapping is ambiguous, ask once.
+Scale: 1–10 (decimals and ranges allowed; "3 to 4" is 3.5), the same scale as the scout score. Comments are optional, and free-text replies count too ("2 is great, 5 is data entry junk" means 2:9, 5:1 "data entry junk"). If the mapping is ambiguous, ask once. Jobs he leaves unrated mean he agrees with the scout score: record them with `rating = score` and comment "agreed with scout score".
 
 **"I applied to #2"** is the strongest signal. Record it with `source: "applied"` and rating 9, or the rating he gives. Use 8 if he says it was only "okay", and 10 for a job he was hired on (`source: "hired"`). A job can get a new row later (rated, then applied, then hired). The latest row wins.
 
