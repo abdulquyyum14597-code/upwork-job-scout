@@ -27,7 +27,7 @@ Keep it short: facts, not stories.
 
 ## Browser
 - Mode in use: dedicated persistent profile (`-s=upwork --persistent --headed --browser=chrome`).
-- Login dropped 2026-12-07 overnight and again 2026-12-08 when the browser was reopened (it had closed between scans; reopen showed 0 jobs and the `proposals` param stripped). Ask him to tick "Keep me logged in". If it drops a third time, switch to the fallback.
+- Login dropped 2026-12-07 overnight and again 2026-12-08 when the browser was reopened (it had closed between scans; reopen showed 0 jobs and the `proposals` param stripped). Ask him to tick "Keep me logged in". Dropped a third time 2026-12-09 (fresh open landed on the login page). Next step: the fallback below, if he agrees.
 - Fallback if login keeps dropping: `playwright-cli attach --extension=chrome --session=upwork`.
 
 ## Selectors
