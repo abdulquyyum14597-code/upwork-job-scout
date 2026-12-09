@@ -27,7 +27,7 @@ Keep it short: facts, not stories.
 
 ## Browser
 - Mode in use: dedicated persistent profile (`-s=upwork --persistent --headed --browser=chrome`).
-- Login dropped 2026-12-07 overnight and again 2026-12-08 when the browser was reopened (it had closed between scans; reopen showed 0 jobs and the `proposals` param stripped). Ask him to tick "Keep me logged in". Dropped a third time 2026-12-09 (fresh open landed on the login page). Next step: the fallback below, if he agrees.
+- Login dropped 2026-12-07 overnight and again 2026-12-08 when the browser was reopened (it had closed between scans; reopen showed 0 jobs and the `proposals` param stripped). Ask him to tick "Keep me logged in". Drops are normal: Upwork logs out after long inactivity (he confirmed 2026-12-09). Just ask him to log in; no fallback needed.
 - Fallback if login keeps dropping: `playwright-cli attach --extension=chrome --session=upwork`.
 
 ## Selectors
@@ -52,3 +52,4 @@ Keep it short: facts, not stories.
 - 2026-12-08: daily auto-learn (profile unchanged, no new proposals) + standard search. 1 list page + 11 job pages, no challenges. ~30 of 46 tiles were language/location/on-site gigs. Ski map had 21 invites, crypto OSINT 16 (both <5 proposals; invites hide competition).
 - 2026-12-08 (scan 2): standard search after re-login. 2 list pages + 15 job pages, no challenges. Interview/hire filter cut hard: 7 of 15 deep-read jobs already had interviews (1-3) or a hire. Page 2 is 5-14h old and mostly stale; skip it unless page 1 is thin.
 - 2026-12-08 (scan 3): 1 list page + 6 job pages, no challenges. Only ~10 new jobs 40 min after the previous scan; rescans closer than ~1h give thin results.
+- 2026-12-09: login had expired (inactivity, normal); he re-logged. Daily auto-learn: HubSpot test is now a hire (recorded 10), skills added HubSpot/Manual & Beta Testing, no new proposals. Standard search: 1 list page + 11 job pages, no challenges. ~35 of 50 tiles were language/location/on-site/vague. Honduras tester had 5 interviews + 13 invites at 3h. extract-job output is long; pipe it through a field picker instead of head -c.
