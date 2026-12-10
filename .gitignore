@@ -11,3 +11,6 @@ data/
 
 # Local Claude settings
 .claude/settings.local.json
+
+# graphify knowledge graph (local build output)
+graphify-out/
