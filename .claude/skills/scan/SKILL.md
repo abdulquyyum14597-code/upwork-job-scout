@@ -8,7 +8,7 @@ description: Scan Upwork job listings (read-only) using the filters in the open 
 Read-only. Follow CLAUDE.md hard rules. Be quick.
 
 1. **Load context:** `learnings.md`, `preferences.md` (whole file: what he told me plus the rules), and `node scripts/store.js examples 12` (his best- and worst-rated jobs with comments). Score new jobs by how much they resemble the liked and applied examples versus the disliked ones.
-2. **Browser:** if `playwright-cli list` shows no `upwork` session, open it (see CLAUDE.md, Browser). If it lands on a login page, ask him to log in and stop.
+2. **Browser:** if `playwright-cli list` shows no `upwork` session, open it (see CLAUDE.md, Browser). If it lands on a login page, tell him to log in, then poll `playwright-cli -s=upwork tab-list` every 10 s (up to ~9 min, never reload or click) until the URL is no longer a login page, and continue the scan on your own without waiting for him to say so. Keep the browser open between scans.
 3. **Daily auto-learn** (first scan of the day, when `data/profile-state.json`'s `checked` date isn't today): run learn-history steps 2–4 automatically. Read his profile header, then `/nx/proposals/`. Every proposal not yet in feedback (`store.js feedback-has`) is saved as `source: "applied"`, rating 8, and every new hire as 10. Tell him in one line what was added. He never has to report applications by hand.
 4. **Source URL:**
    - No args: `playwright-cli -s=upwork tab-list` and use the current search URL (he set the filters in the window).
