@@ -14,3 +14,6 @@ data/
 
 # graphify knowledge graph (local build output)
 graphify-out/
+
+# Dated log of his feedback (personal)
+preferences-log.md

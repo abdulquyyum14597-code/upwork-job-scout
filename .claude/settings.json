@@ -1,41 +1,20 @@
 {
   "permissions": {
     "allow": [
-      "Bash(playwright-cli -s=upwork goto:*)",
-      "Bash(playwright-cli -s=upwork reload:*)",
-      "Bash(playwright-cli -s=upwork tab-list:*)",
-      "Bash(playwright-cli -s=upwork run-code --filename=scripts/extract-:*)",
-      "Bash(node scripts/cleanup.js:*)"
+      "Bash(node scripts/fetch.js *)",
+      "Bash(node scripts/store.js *)",
+      "Bash(node scripts/cleanup.js)",
+      "Bash(node scripts/test.js)"
     ]
   },
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|PowerShell",
+        "matcher": "Bash|PowerShell|mcp__claude_ai_Gmail__send_message",
         "hooks": [
           {
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/scripts/guard.js\""
-          }
-        ]
-      },
-      {
-        "matcher": "Bash|Grep",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "C:/Users/Dell/AppData/Local/Programs/Python/Python314/Scripts/graphify.EXE hook-guard search",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "Read|Glob",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "C:/Users/Dell/AppData/Local/Programs/Python/Python314/Scripts/graphify.EXE hook-guard read",
-            "timeout": 10
           }
         ]
       }
@@ -45,19 +24,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/cleanup.js\" --close"
-          }
-        ]
-      }
-    ],
-    "SessionStart": [
-      {
-        "matcher": "compact",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "C:/Users/Dell/AppData/Local/Programs/Python/Python314/Scripts/graphify.EXE hook-guard compact",
-            "timeout": 10
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/cleanup.js\""
           }
         ]
       }
