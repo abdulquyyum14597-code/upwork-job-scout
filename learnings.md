@@ -15,6 +15,7 @@ Facts about Upwork's pages, for fixing an extractor or building filters. Delete 
 ## Login
 - Logged out, Upwork silently strips `proposals` and `payment_verified` from the URL, and job pages redirect or show the title "OUTCOMES". `fetch.js` treats these as logged out.
 - The scout window logs out when its browser closes, and after long inactivity. The old SessionEnd hook closed it after every session; removed 2026-12-26.
+- Everyday Chrome (2026-12-26): `/nx/find-work/` hung twice, search and job pages load. If the scout's tab is closed or lost, Playwright silently gives it a blank one, so `about:blank` means a lost tab; `fetch.js` reopens the page once.
 
 ## Selectors
 - Search tile: `article[data-test="JobTile"]`; title link `a[data-test*="job-tile-title-link"]` (href has `~<id>`); `job-pubilshed-date` (typo is Upwork's). "Yesterday" means before midnight, even for a 1-hour-old job, so `fetch.js` reads the age from the job id.

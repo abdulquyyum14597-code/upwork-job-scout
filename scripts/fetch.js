@@ -87,20 +87,20 @@ function countPage() {
 async function ensureOpen() {
   let url = '';
   try { url = currentUrl(); } catch {} // no browser yet
-  if (!url) {
+  if (!url && everyday) {
+    // No start page here: find-work hung in his everyday Chrome, and read() opens the page it needs.
+    try { pw('attach', '--extension=chrome', `--session=${session}`); }
+    catch { stop(3, 'FAILED: could not connect to his everyday Chrome. Check that PLAYWRIGHT_MCP_EXTENSION_TOKEN is set (README, Scheduled scans).'); }
+  } else if (!url) {
     countPage();
-    if (everyday) {
-      try { pw('attach', '--extension=chrome', `--session=${session}`); }
-      catch { stop(3, 'FAILED: could not connect to his everyday Chrome. Check that PLAYWRIGHT_MCP_EXTENSION_TOKEN is set (README, Scheduled scans).'); }
-      pw('goto', 'https://www.upwork.com/nx/find-work/');
-    } else pw('open', 'https://www.upwork.com/nx/find-work/', '--persistent', '--headed', '--browser=chrome');
+    pw('open', 'https://www.upwork.com/nx/find-work/', '--persistent', '--headed', '--browser=chrome');
     await sleep(4000);
     url = currentUrl();
   }
   if (isLogin(url)) needLogin();
 }
 // Loads one page and runs one extractor on it. `ready` says whether the content has rendered.
-async function read(url, extractor, ready) {
+async function read(url, extractor, ready, reopened = false) {
   countPage();
   pw('goto', url);
   const extract = async ms => {
@@ -111,6 +111,8 @@ async function read(url, extractor, ready) {
     return r;
   };
   const r = await extract(2500 + Math.random() * 2000);
+  // The scout's tab was closed or lost and replaced by a blank one: open the page again, once.
+  if (r.url === 'about:blank' && !reopened) return read(url, extractor, ready, true);
   return ready(r) ? r : extract(4000);
 }
 
@@ -205,6 +207,6 @@ if (require.main === module) {
   const [cmd, arg] = process.argv.slice(2);
   const run = { list, jobs, me, 'wait-login': waitLogin, done, detach }[cmd];
   if (!run) stop(1, 'usage: fetch.js list|jobs|me|wait-login|done|detach');
-  Promise.resolve().then(() => run(arg)).catch(e => stop(3, `FAILED: ${String(e.stderr || e.message).slice(0, 400)}`));
+  Promise.resolve().then(() => run(arg)).catch(e => stop(3, `FAILED: ${String(e.stdout || e.stderr || e.message).slice(0, 400)}`));
 }
 module.exports = { idTime, ageHours, searchUrl, jobFacts };
