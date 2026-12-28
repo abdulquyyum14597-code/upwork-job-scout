@@ -13,7 +13,7 @@ Read-only. Follow the hard rules in CLAUDE.md. `/scan auto <slot>` is the schedu
    - No filters: `node scripts/fetch.js list` (his standard search, up to 2 pages, unseen jobs from the last 20h).
    - "Use my filters" / filters set in the window: `node scripts/fetch.js list tab`.
    - Filters in chat: `node scripts/fetch.js list "q=react&t=1&payment_verified=1"`. These override the standard search; parameter names are in learnings.md.
-4. **Pick** the jobs worth opening: skip language, location, on-site and recording gigs, and anything preferences.md rules out. Profile-matching tech jobs come first. Never help with cheating, licence bypassing or coursework.
+4. **Pick** the jobs worth opening: skip language (except those preferences.md asks for), location, on-site and recording gigs, and anything preferences.md rules out. Profile-matching tech jobs come first. Never help with cheating, licence bypassing or coursework.
 5. **Deep-read:** `node scripts/fetch.js jobs <id,id,...>`, at most 10 ids per call and 15 per scan. `DROP:` lines failed a hard rule (hired, interviewing, 20+ invites, 0% hire rate over several jobs). Keep such a job only if it is an exceptional fit, and say why.
 6. **Score** 1-10 with preferences.md and the examples, then add the calibration number. Aim for about 10 jobs, but don't pad: when few are good, show few and say so.
 7. **Reply**, best first:
